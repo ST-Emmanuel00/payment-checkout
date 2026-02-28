@@ -5,7 +5,7 @@ provider:
   runtime: nodejs20.x
   region: us-east-1
   stage: ${opt:stage, 'dev'}
-  timeout: 30
+  timeout: 29
   memorySize: 512
   environment:
     NODE_ENV: ${self:provider.stage}
