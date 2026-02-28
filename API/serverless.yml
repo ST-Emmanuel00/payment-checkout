@@ -27,10 +27,10 @@ functions:
     events:
       - httpApi:
           path: /{proxy+}
-          method: ANY
+          method: GET
       - httpApi:
-          path: /
-          method: ANY
+          path: /{proxy+}
+          method: POST
 
 plugins:
   - serverless-offline
