@@ -9,6 +9,9 @@ import { TransformInterceptor } from './shared/interceptors/transform.intercepto
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  const { PORT: port = 3000, NODE_ENV: env = 'dev' } = process.env;
+  app.setGlobalPrefix(`api/${env}`);
+
   // Security
   app.use(
     helmet({
@@ -46,14 +49,11 @@ async function bootstrap() {
     .build();
 
   const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api/docs', app, document);
+  SwaggerModule.setup('docs', app, document);
 
-  app.setGlobalPrefix('api');
-
-  const port = process.env.PORT ?? 3000;
   await app.listen(port);
   console.log(`🚀 Application running on: http://localhost:${port}`);
-  console.log(`📚 Swagger docs: http://localhost:${port}/api/docs`);
+  console.log(`📚 Swagger docs: http://localhost:${port}/docs`);
 }
 
 bootstrap();
