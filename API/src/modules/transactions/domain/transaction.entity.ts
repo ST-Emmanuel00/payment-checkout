@@ -1,4 +1,9 @@
-export type TransactionStatus = 'PENDING' | 'APPROVED' | 'DECLINED' | 'ERROR';
+export enum TransactionStatus {
+  PENDING = 'PENDING',
+  APPROVED = 'APPROVED',
+  DECLINED = 'DECLINED',
+  ERROR = 'ERROR'
+}
 
 export interface Transaction {
   id: string;

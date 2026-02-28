@@ -8,7 +8,7 @@ import { DELIVERY_REPOSITORY } from '../../../../deliveries/domain/delivery.repo
 import type { DeliveryRepositoryPort } from '../../../../deliveries/domain/delivery.repository.port';
 import { CUSTOMER_REPOSITORY } from '../../../../customers/domain/customer.repository.port';
 import type { CustomerRepositoryPort } from '../../../../customers/domain/customer.repository.port';
-import { WompiService } from '../../../infrastructure/services/wompi.service';
+import { WompiService } from '../../wompi.service';
 import type { Transaction } from '../../../domain/transaction.entity';
 import { PayTransactionDto } from '../../dto/pay-transaction.dto';
 import { AppError } from '../../../../../shared/errors/app.error';

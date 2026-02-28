@@ -8,7 +8,8 @@ import { GetTransactionUseCase } from '../application/use-cases/get-transaction.
 import { PayTransactionUseCase } from '../application/use-cases/pay-transaction.use-case';
 import { TransactionsService } from '../application/transactions.service';
 import { TransactionsController } from './controllers/transactions.controller';
-import { WompiService } from './services/wompi.service';
+import { WompiService } from '../application/wompi.service';
+import { HttpClient } from '../../../shared/helpers/http.client';
 import { ProductsModule } from '../../products/infrastructure/products.module';
 import { DeliveriesModule } from '../../deliveries/infrastructure/deliveries.module';
 import { CustomersModule } from '../../customers/infrastructure/customers.module';
@@ -43,6 +44,7 @@ import { CustomerModel } from '../../customers/infrastructure/persistence/custom
     PayTransactionUseCase,
     TransactionsService,
     WompiService,
+    HttpClient,
   ],
 })
-export class TransactionsModule {}
+export class TransactionsModule { }

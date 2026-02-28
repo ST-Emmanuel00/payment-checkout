@@ -25,7 +25,7 @@ export class TransactionRepository implements TransactionRepositoryPort {
       totalInCents: data.totalInCents,
       reference: data.reference,
       currency: data.currency ?? 'COP',
-      status: 'PENDING',
+      status: TransactionStatus.PENDING,
     });
     return this.toDomain(model);
   }

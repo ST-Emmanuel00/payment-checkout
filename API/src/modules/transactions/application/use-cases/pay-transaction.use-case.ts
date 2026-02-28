@@ -5,7 +5,7 @@ import type { TransactionRepositoryPort } from '../../domain/transaction.reposit
 import { TransactionErrors } from '../../domain/transaction.errors';
 import { PayTransactionDto } from '../dto/pay-transaction.dto';
 import { Result, fail, ok } from '../../../../shared/result/result.type';
-import { WompiService } from '../../infrastructure/services/wompi.service';
+import { WompiService } from '../wompi.service';
 import { PRODUCT_REPOSITORY } from '../../../products/domain/product.repository.port';
 import type { ProductRepositoryPort } from '../../../products/domain/product.repository.port';
 import { DELIVERY_REPOSITORY } from '../../../deliveries/domain/delivery.repository.port';
@@ -25,7 +25,7 @@ export class PayTransactionUseCase {
     @Inject(CUSTOMER_REPOSITORY)
     private readonly customerRepo: CustomerRepositoryPort,
     private readonly wompiService: WompiService,
-  ) {}
+  ) { }
 
   async execute(transactionId: string, dto: PayTransactionDto): Promise<Result<Transaction>> {
     const transaction = await this.transactionRepo.findById(transactionId);

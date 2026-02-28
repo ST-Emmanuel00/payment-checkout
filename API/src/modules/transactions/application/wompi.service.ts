@@ -1,10 +1,10 @@
 import * as crypto from 'crypto';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import axios from 'axios';
-import { TransactionStatus } from '../../domain/transaction.entity';
-import { TransactionErrors } from '../../domain/transaction.errors';
-import { Result, fail, ok } from '../../../../shared/result/result.type';
+import { TransactionStatus } from '../domain/transaction.entity';
+import { TransactionErrors } from '../domain/transaction.errors';
+import { Result, fail, ok } from '../../../shared/result/result.type';
+import { HttpClient } from '../../../shared/helpers/http.client';
 
 export interface WompiPaymentInput {
   number: string;
@@ -22,6 +22,18 @@ export interface WompiPaymentResult {
   status: TransactionStatus;
 }
 
+interface WompiCardTokenResponse {
+  data: { id: string };
+}
+
+interface WompiMerchantResponse {
+  data: { presigned_acceptance: { acceptance_token: string } };
+}
+
+interface WompiTransactionResponse {
+  data: { id: string; status: string };
+}
+
 @Injectable()
 export class WompiService {
   private readonly logger = new Logger(WompiService.name);
@@ -30,11 +42,14 @@ export class WompiService {
   private readonly privateKey: string;
   private readonly integrityKey: string;
 
-  constructor(private readonly config: ConfigService) {
-    this.apiUrl = config.get<string>('WOMPI_API_URL', 'https://api-sandbox.co.uat.wompi.dev/v1');
-    this.publicKey = config.get<string>('WOMPI_PUBLIC_KEY', '');
-    this.privateKey = config.get<string>('WOMPI_PRIVATE_KEY', '');
-    this.integrityKey = config.get<string>('WOMPI_INTEGRITY_KEY', '');
+  constructor(
+    private readonly config: ConfigService,
+    private readonly httpClient: HttpClient,
+  ) {
+    this.apiUrl = config.get<string>('WOMPI_API_URL') as string;
+    this.publicKey = config.get<string>('WOMPI_PUBLIC_KEY') as string;
+    this.privateKey = config.get<string>('WOMPI_PRIVATE_KEY') as string;
+    this.integrityKey = config.get<string>('WOMPI_INTEGRITY_KEY') as string;
   }
 
   async processPayment(input: WompiPaymentInput): Promise<Result<WompiPaymentResult>> {
@@ -43,7 +58,7 @@ export class WompiService {
       const acceptanceToken = await this.getAcceptanceToken();
       const signature = this.buildSignature(input.reference, input.totalInCents);
 
-      const { data: paymentResponse } = await axios.post(
+      const result = await this.httpClient.post<WompiTransactionResponse>(
         `${this.apiUrl}/transactions`,
         {
           amount_in_cents: input.totalInCents,
@@ -58,24 +73,25 @@ export class WompiService {
           },
           acceptance_token: acceptanceToken,
         },
-        {
-          headers: { Authorization: `Bearer ${this.privateKey}` },
-        },
+        { headers: { Authorization: `Bearer ${this.privateKey}` } },
       );
 
-      const wompiTransaction = paymentResponse.data;
+
+      if (!result.success) return fail(TransactionErrors.paymentFailed(result.error.message));
+
+      const wompiTransaction = result.data.data;
       const status = this.mapStatus(wompiTransaction.status);
 
       return ok({ wompiId: wompiTransaction.id, status });
     } catch (error: unknown) {
-      const message = this.extractErrorMessage(error);
+      const message = error instanceof Error ? error.message : 'Error desconocido en pasarela de pago';
       this.logger.error(`Wompi payment failed: ${message}`);
       return fail(TransactionErrors.paymentFailed(message));
     }
   }
 
   private async tokenizeCard(input: WompiPaymentInput): Promise<string> {
-    const { data } = await axios.post(
+    const result = await this.httpClient.post<WompiCardTokenResponse>(
       `${this.apiUrl}/tokens/cards`,
       {
         number: input.number,
@@ -84,16 +100,20 @@ export class WompiService {
         exp_year: input.expYear,
         card_holder: input.cardHolder,
       },
-      {
-        headers: { Authorization: `Bearer ${this.publicKey}` },
-      },
+      { headers: { Authorization: `Bearer ${this.publicKey}` } },
     );
-    return data.data.id as string;
+
+    if (!result.success) throw new Error(result.error.message);
+    return result.data.data.id;
   }
 
   private async getAcceptanceToken(): Promise<string> {
-    const { data } = await axios.get(`${this.apiUrl}/merchants/${this.publicKey}`);
-    return data.data.presigned_acceptance.acceptance_token as string;
+    const result = await this.httpClient.get<WompiMerchantResponse>(
+      `${this.apiUrl}/merchants/${this.publicKey}`,
+    );
+
+    if (!result.success) throw new Error(result.error.message);
+    return result.data.data.presigned_acceptance.acceptance_token;
   }
 
   private buildSignature(reference: string, totalInCents: number): string {
@@ -105,20 +125,12 @@ export class WompiService {
 
   private mapStatus(wompiStatus: string): TransactionStatus {
     const map: Record<string, TransactionStatus> = {
-      APPROVED: 'APPROVED',
-      DECLINED: 'DECLINED',
-      ERROR: 'ERROR',
-      PENDING: 'PENDING',
-      VOIDED: 'DECLINED',
+      APPROVED: TransactionStatus.APPROVED,
+      DECLINED: TransactionStatus.DECLINED,
+      ERROR: TransactionStatus.ERROR,
+      PENDING: TransactionStatus.PENDING,
+      VOIDED: TransactionStatus.DECLINED,
     };
-    return map[wompiStatus] ?? 'ERROR';
-  }
-
-  private extractErrorMessage(error: unknown): string {
-    if (axios.isAxiosError(error)) {
-      return (error.response?.data?.error?.messages?.join(', ') as string) ?? error.message;
-    }
-    if (error instanceof Error) return error.message;
-    return 'Error desconocido en pasarela de pago';
+    return map[wompiStatus] ?? TransactionStatus.ERROR;
   }
 }

@@ -5,7 +5,10 @@ import { Result } from '../result/result.type';
 const STATUS_MAP: Record<string, HttpStatus> = {
   PRODUCT_NOT_FOUND: HttpStatus.NOT_FOUND,
   OUT_OF_STOCK: HttpStatus.UNPROCESSABLE_ENTITY,
-};
+  TRANSACTION_NOT_FOUND: HttpStatus.NOT_FOUND,
+  ALREADY_PROCESSED: HttpStatus.UNPROCESSABLE_ENTITY,
+  PAYMENT_FAILED: HttpStatus.UNPROCESSABLE_ENTITY,
+}
 
 export abstract class BaseController {
   protected handleResult<T>(
