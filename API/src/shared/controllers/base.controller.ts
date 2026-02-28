@@ -8,6 +8,7 @@ const STATUS_MAP: Record<string, HttpStatus> = {
   TRANSACTION_NOT_FOUND: HttpStatus.NOT_FOUND,
   ALREADY_PROCESSED: HttpStatus.UNPROCESSABLE_ENTITY,
   PAYMENT_FAILED: HttpStatus.UNPROCESSABLE_ENTITY,
+  DELIVERY_NOT_FOUND: HttpStatus.NOT_FOUND
 }
 
 export abstract class BaseController {
