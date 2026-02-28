@@ -1,5 +1,21 @@
 export type DeliveryStatus = 'PENDING' | 'SHIPPED' | 'DELIVERED';
 
+export interface DeliveryCustomer {
+  id: string;
+  email: string;
+  fullName: string;
+  phone: string | null;
+}
+
+export interface DeliveryProduct {
+  id: string;
+  name: string;
+  description: string;
+  price: number;
+  imageUrl: string | null;
+  stock: number;
+}
+
 export interface Delivery {
   id: string;
   transactionId: string;
@@ -10,4 +26,6 @@ export interface Delivery {
   status: DeliveryStatus;
   createdAt: Date;
   updatedAt: Date;
+  customer?: DeliveryCustomer;
+  product?: DeliveryProduct;
 }

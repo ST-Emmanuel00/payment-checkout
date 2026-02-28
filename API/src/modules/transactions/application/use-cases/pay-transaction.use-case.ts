@@ -46,7 +46,6 @@ export class PayTransactionUseCase {
     if (!payResult.success) return fail(payResult.error);
 
     const { wompiId, status } = payResult.data;
-
     const updated = await this.transactionRepo.update(transactionId, { wompiId, status });
 
     if (status === 'APPROVED') {

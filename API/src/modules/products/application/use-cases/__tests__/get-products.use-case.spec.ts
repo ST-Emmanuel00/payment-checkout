@@ -41,7 +41,6 @@ describe('GetProductsUseCase', () => {
     productRepo.findAll.mockResolvedValue([mockProduct]);
     const result = await useCase.execute();
     expect(result.success).toBe(true);
-    console.log('result: ', result)
     if (result.success) {
       expect(result.data).toHaveLength(1);
       expect(result.data[0]).toEqual(mockProduct);

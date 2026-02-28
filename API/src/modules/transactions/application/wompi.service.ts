@@ -76,11 +76,11 @@ export class WompiService {
         { headers: { Authorization: `Bearer ${this.privateKey}` } },
       );
 
-
       if (!result.success) return fail(TransactionErrors.paymentFailed(result.error.message));
 
       const wompiTransaction = result.data.data;
-      const status = this.mapStatus(wompiTransaction.status);
+      const finalStatus = await this.pollTransactionStatus(wompiTransaction.id);
+      const status = this.mapStatus(finalStatus);
 
       return ok({ wompiId: wompiTransaction.id, status });
     } catch (error: unknown) {
@@ -88,6 +88,27 @@ export class WompiService {
       this.logger.error(`Wompi payment failed: ${message}`);
       return fail(TransactionErrors.paymentFailed(message));
     }
+  }
+
+  private async pollTransactionStatus(wompiId: string): Promise<string> {
+    const maxAttempts = 5;
+    const delayMs = 1000;
+
+    for (let attempt = 0; attempt < maxAttempts; attempt++) {
+      await new Promise(resolve => setTimeout(resolve, delayMs));
+
+      const result = await this.httpClient.get<WompiTransactionResponse>(
+        `${this.apiUrl}/transactions/${wompiId}`,
+        { headers: { Authorization: `Bearer ${this.privateKey}` } },
+      );
+
+      if (!result.success) break;
+
+      const status = result.data.data.status;
+      if (status !== 'PENDING') return status;
+    }
+
+    return 'PENDING';
   }
 
   private async tokenizeCard(input: WompiPaymentInput): Promise<string> {
