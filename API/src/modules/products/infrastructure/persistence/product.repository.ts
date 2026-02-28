@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/sequelize';
+import { Op } from 'sequelize';
 import { Product } from '../../domain/product.entity';
 import { ProductRepositoryPort } from '../../domain/product.repository.port';
 import { ProductModel } from './product.model';
@@ -12,7 +13,7 @@ export class ProductRepository implements ProductRepositoryPort {
   ) {}
 
   async findAll(): Promise<Product[]> {
-    const models = await this.model.findAll({ where: { stock: { $gt: 0 } as any } });
+    const models = await this.model.findAll({ where: { stock: { [Op.gt]: 0 } } });
     return models.map(this.toDomain);
   }
 
