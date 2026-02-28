@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { IsEmail, IsOptional, IsString, MaxLength } from 'class-validator';
+import { IsEmail, IsOptional, IsString, Matches, MaxLength } from 'class-validator';
 
 export class UpsertCustomerDto {
   @ApiProperty({ example: 'juan@ejemplo.com', description: 'Email del cliente' })
@@ -13,7 +13,8 @@ export class UpsertCustomerDto {
 
   @ApiPropertyOptional({ example: '+573001234567', description: 'Teléfono del cliente' })
   @IsOptional()
-  @IsString()
-  @MaxLength(20)
+  @Matches(/^\+?[0-9]{7,15}$/, {
+    message: 'phone debe contener solo números, con + opcional al inicio',
+  })
   phone?: string;
 }
