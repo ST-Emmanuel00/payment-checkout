@@ -51,12 +51,17 @@ describe('WompiService', () => {
         .mockResolvedValueOnce({ success: true, data: { data: { id: 'tok_123' } } })
         .mockResolvedValueOnce({
           success: true,
+          data: { data: { id: 'wompi-txn-1', status: 'PENDING' } },
+        });
+      httpClient.get
+        .mockResolvedValueOnce({
+          success: true,
+          data: { data: { presigned_acceptance: { acceptance_token: 'acc_token' } } },
+        })
+        .mockResolvedValueOnce({
+          success: true,
           data: { data: { id: 'wompi-txn-1', status: 'APPROVED' } },
         });
-      httpClient.get.mockResolvedValue({
-        success: true,
-        data: { data: { presigned_acceptance: { acceptance_token: 'acc_token' } } },
-      });
 
       const result = await service.processPayment(validInput);
 
@@ -72,12 +77,17 @@ describe('WompiService', () => {
         .mockResolvedValueOnce({ success: true, data: { data: { id: 'tok_123' } } })
         .mockResolvedValueOnce({
           success: true,
+          data: { data: { id: 'wompi-txn-2', status: 'PENDING' } },
+        });
+      httpClient.get
+        .mockResolvedValueOnce({
+          success: true,
+          data: { data: { presigned_acceptance: { acceptance_token: 'acc_token' } } },
+        })
+        .mockResolvedValueOnce({
+          success: true,
           data: { data: { id: 'wompi-txn-2', status: 'DECLINED' } },
         });
-      httpClient.get.mockResolvedValue({
-        success: true,
-        data: { data: { presigned_acceptance: { acceptance_token: 'acc_token' } } },
-      });
 
       const result = await service.processPayment(validInput);
 
@@ -90,12 +100,17 @@ describe('WompiService', () => {
         .mockResolvedValueOnce({ success: true, data: { data: { id: 'tok_123' } } })
         .mockResolvedValueOnce({
           success: true,
+          data: { data: { id: 'wompi-txn-3', status: 'PENDING' } },
+        });
+      httpClient.get
+        .mockResolvedValueOnce({
+          success: true,
+          data: { data: { presigned_acceptance: { acceptance_token: 'acc_token' } } },
+        })
+        .mockResolvedValueOnce({
+          success: true,
           data: { data: { id: 'wompi-txn-3', status: 'VOIDED' } },
         });
-      httpClient.get.mockResolvedValue({
-        success: true,
-        data: { data: { presigned_acceptance: { acceptance_token: 'acc_token' } } },
-      });
 
       const result = await service.processPayment(validInput);
 
@@ -154,12 +169,17 @@ describe('WompiService', () => {
         .mockResolvedValueOnce({ success: true, data: { data: { id: 'tok_123' } } })
         .mockResolvedValueOnce({
           success: true,
+          data: { data: { id: 'wompi-txn-x', status: 'PENDING' } },
+        });
+      httpClient.get
+        .mockResolvedValueOnce({
+          success: true,
+          data: { data: { presigned_acceptance: { acceptance_token: 'acc_token' } } },
+        })
+        .mockResolvedValueOnce({
+          success: true,
           data: { data: { id: 'wompi-txn-x', status: 'UNKNOWN_STATUS' } },
         });
-      httpClient.get.mockResolvedValue({
-        success: true,
-        data: { data: { presigned_acceptance: { acceptance_token: 'acc_token' } } },
-      });
 
       const result = await service.processPayment(validInput);
 
