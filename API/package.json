@@ -18,8 +18,9 @@
     "test:cov": "jest --coverage",
     "test:debug": "node --inspect-brk -r tsconfig-paths/register -r ts-node/register node_modules/.bin/jest --runInBand",
     "test:e2e": "jest --config ./test/jest-e2e.json",
-    "deploy:dev": "nest build && serverless deploy --stage dev",
-    "deploy:prod": "nest build && serverless deploy --stage prod",
+    "test:integration": "jest --config ./test/jest-integration.json --runInBand",
+    "deploy:dev": "npm run test && npm run test:e2e && npm run test:integration && nest build && serverless deploy --stage dev",
+    "deploy:prod": "npm run test && npm run test:e2e && npm run test:integration && nest build && serverless deploy --stage prod",
     "offline": "nest build && serverless offline --stage dev"
   },
   "dependencies": {
@@ -79,12 +80,18 @@
       "ts"
     ],
     "rootDir": "src",
-    "testRegex": ".*\\.spec\\.ts$",
+    "testRegex": "^(?!.*\\.integration\\.spec\\.ts$).*\\.spec\\.ts$",
     "transform": {
       "^.+\\.(t|j)s$": "ts-jest"
     },
     "collectCoverageFrom": [
-      "**/*.(t|j)s"
+      "**/*.(t|j)s",
+      "!**/main.ts",
+      "!**/lambda.ts",
+      "!**/*.module.ts",
+      "!**/*.model.ts",
+      "!**/seeders/**",
+      "!**/__tests__/**"
     ],
     "coverageDirectory": "../coverage",
     "testEnvironment": "node"

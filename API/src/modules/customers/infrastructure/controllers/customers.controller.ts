@@ -2,7 +2,7 @@ import { Body, Controller, HttpException, HttpStatus, Post } from '@nestjs/commo
 import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { CustomersService } from '../../application/customers.service';
 import { UpsertCustomerDto } from '../../application/dto/upsert-customer.dto';
-import { BaseController } from 'src/shared/controllers/base.controller';
+import { BaseController } from '../../../../shared/controllers/base.controller';
 
 @ApiTags('customers')
 @Controller('customers')

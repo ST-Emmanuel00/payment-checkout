@@ -12,7 +12,7 @@ import { ApiOperation, ApiResponse, ApiTags } from '@nestjs/swagger';
 import { TransactionsService } from '../../application/transactions.service';
 import { CreateTransactionDto } from '../../application/dto/create-transaction.dto';
 import { PayTransactionDto } from '../../application/dto/pay-transaction.dto';
-import { BaseController } from 'src/shared/controllers/base.controller';
+import { BaseController } from '../../../../shared/controllers/base.controller';
 
 @ApiTags('transactions')
 @Controller('transactions')
