@@ -9,7 +9,7 @@ import { PayTransactionUseCase } from '../application/use-cases/pay-transaction.
 import { TransactionsService } from '../application/transactions.service';
 import { TransactionsController } from './controllers/transactions.controller';
 import { WompiService } from '../application/wompi.service';
-import { HttpClient } from '../../../shared/helpers/http.client';
+import { HttpClient } from '../../../shared/libs/http.client';
 import { ProductsModule } from '../../products/infrastructure/products.module';
 import { DeliveriesModule } from '../../deliveries/infrastructure/deliveries.module';
 import { CustomersModule } from '../../customers/infrastructure/customers.module';
