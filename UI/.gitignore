@@ -1,6 +1,17 @@
-.agents
-.env
-.interface-design
-
+# Dependencies
 node_modules/
+
+# Build output
 dist/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# Serverless Framework
+.serverless/
+
+# IDE & tools
+.agents/
+.interface-design/
