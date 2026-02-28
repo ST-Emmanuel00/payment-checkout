@@ -1,0 +1,6 @@
+.agents
+.env
+.interface-design
+
+node_modules/
+dist/

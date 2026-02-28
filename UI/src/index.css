@@ -1,0 +1,76 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-midnight font-sans text-ivory;
+    margin: 0;
+    min-height: 100dvh;
+  }
+
+  #root {
+    min-height: 100dvh;
+  }
+}
+
+@layer utilities {
+  .border-vault {
+    border-color: rgba(250, 250, 247, 0.06);
+  }
+  .border-vault-strong {
+    border-color: rgba(250, 250, 247, 0.10);
+  }
+  .border-vault-stronger {
+    border-color: rgba(250, 250, 247, 0.18);
+  }
+  .bg-vault-green-surface {
+    background-color: rgba(22, 163, 74, 0.12);
+  }
+  .bg-vault-crimson-surface {
+    background-color: rgba(220, 38, 38, 0.12);
+  }
+
+  /* Card flip perspective */
+  .card-scene {
+    perspective: 1000px;
+  }
+  .card-inner {
+    transition: transform 0.4s ease-in-out;
+    transform-style: preserve-3d;
+    position: relative;
+  }
+  .card-inner.is-flipped {
+    transform: rotateY(180deg);
+  }
+  .card-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .card-back {
+    transform: rotateY(180deg);
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Scrollbar vault style */
+  .scrollbar-vault::-webkit-scrollbar {
+    width: 4px;
+  }
+  .scrollbar-vault::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-vault::-webkit-scrollbar-thumb {
+    background: rgba(250, 250, 247, 0.10);
+    border-radius: 2px;
+  }
+}
