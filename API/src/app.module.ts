@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { HealthController } from './shared/controllers/health.controller';
 import { ConfigModule } from '@nestjs/config';
 import { ThrottlerModule } from '@nestjs/throttler';
 import { DatabaseModule } from './database/database.module';
@@ -8,6 +9,7 @@ import { TransactionsModule } from './modules/transactions/infrastructure/transa
 import { DeliveriesModule } from './modules/deliveries/infrastructure/deliveries.module';
 
 @Module({
+  controllers: [HealthController],
   imports: [
     ConfigModule.forRoot({
       isGlobal: true,

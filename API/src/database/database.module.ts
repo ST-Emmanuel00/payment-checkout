@@ -21,6 +21,12 @@ import { DeliveryModel } from '../modules/deliveries/infrastructure/persistence/
         autoLoadModels: true,
         synchronize: true,
         logging: config.get('NODE_ENV') === 'development' ? console.log : false,
+        dialectOptions: {
+          ssl: {
+            require: true,
+            rejectUnauthorized: false,
+          },
+        },
       }),
     }),
   ],

@@ -1,0 +1,48 @@
+service: payment-checkout-api
+
+provider:
+  name: aws
+  runtime: nodejs20.x
+  region: us-east-1
+  stage: ${opt:stage, 'dev'}
+  timeout: 30
+  memorySize: 512
+  environment:
+    NODE_ENV: ${self:provider.stage}
+    DB_HOST: ${env:DB_HOST}
+    DB_PORT: ${env:DB_PORT, '5432'}
+    DB_USERNAME: ${env:DB_USERNAME}
+    DB_PASSWORD: ${env:DB_PASSWORD}
+    DB_DATABASE: ${env:DB_DATABASE}
+    WOMPI_PUBLIC_KEY: ${env:WOMPI_PUBLIC_KEY}
+    WOMPI_PRIVATE_KEY: ${env:WOMPI_PRIVATE_KEY}
+    WOMPI_INTEGRITY_KEY: ${env:WOMPI_INTEGRITY_KEY}
+    WOMPI_EVENTS_KEY: ${env:WOMPI_EVENTS_KEY}
+    WOMPI_API_URL: ${env:WOMPI_API_URL}
+    CORS_ORIGIN: ${env:CORS_ORIGIN}
+
+functions:
+  api:
+    handler: dist/lambda.handler
+    events:
+      - httpApi:
+          path: /{proxy+}
+          method: ANY
+      - httpApi:
+          path: /
+          method: ANY
+
+plugins:
+  - serverless-offline
+
+package:
+  individually: false
+  patterns:
+    - '!src/**'
+    - '!test/**'
+    - '!**/*.ts'
+    - '!.git/**'
+    - '!README.md'
+    - '!*.md'
+    - 'dist/**'
+    - 'node_modules/**'
