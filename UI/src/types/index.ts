@@ -17,6 +17,31 @@ export interface DeliveryData {
   city: string;
 }
 
+export interface DeliveryResult {
+  id: string;
+  transactionId: string;
+  customerId: string;
+  productId: string;
+  address: string;
+  city: string;
+  status: string;
+  createdAt: string;
+  updatedAt: string;
+  customer: {
+    id: string;
+    email: string;
+    fullName: string;
+    phone: string;
+  };
+  product: {
+    id: string;
+    name: string;
+    description: string;
+    price: number;
+    imageUrl: string;
+  };
+}
+
 // ─── Redux State Shapes ───────────────────────────────────────────────────────
 
 export interface CheckoutState {
@@ -27,6 +52,7 @@ export interface CheckoutState {
   transactionResult: 'APPROVED' | 'DECLINED' | 'ERROR' | null;
   cardMeta: { lastFour: string; brand: 'VISA' | 'MASTERCARD' | null } | null;
   deliveryData: DeliveryData | null;
+  deliveryResult: DeliveryResult | null;
 }
 
 export interface ProductState {
@@ -41,30 +67,30 @@ export interface UiState {
   error: string | null;
 }
 
-// ─── API DTOs ─────────────────────────────────────────────────────────────────
+// ─── API DTOs (aligned with OpenAPI spec) ────────────────────────────────────
 
 export interface CreateCustomerDto {
   fullName: string;
   email: string;
-  phone: string;
+  phone?: string;
 }
 
+// POST /transactions — only customerId + productId
 export interface CreateTransactionDto {
-  productId: string;
   customerId: string;
-  amount: number;
-  deliveryAddress: {
-    address: string;
-    city: string;
-  };
+  productId: string;
 }
 
+// POST /transactions/{id}/pay
 export interface PaymentDto {
   number: string;
   cvc: string;
   expMonth: string;
   expYear: string;
   cardHolder: string;
+  email: string;
+  address: string;
+  city: string;
 }
 
 // ─── Form State (local, never persisted) ─────────────────────────────────────

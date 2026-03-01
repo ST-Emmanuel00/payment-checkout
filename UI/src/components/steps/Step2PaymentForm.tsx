@@ -67,7 +67,11 @@ const emptyDelivery: DeliveryData = {
   city: '',
 };
 
-export default function Step2PaymentForm() {
+interface Props {
+  onCardReady: (card: CardFormData) => void;
+}
+
+export default function Step2PaymentForm({ onCardReady }: Props) {
   const dispatch = useDispatch<AppDispatch>();
   const { product, ui } = useCheckout();
 
@@ -117,11 +121,11 @@ export default function Step2PaymentForm() {
     e.preventDefault();
     if (!validate() || !product) return;
 
+    onCardReady(card);
     dispatch(
       processCheckout({
         formData: { card, delivery },
         productId: product.id,
-        productPrice: product.price,
       }),
     );
   };

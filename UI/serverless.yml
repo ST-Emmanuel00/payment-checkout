@@ -1,5 +1,11 @@
 service: payment-checkout-ui
 
+params:
+  dev:
+    apiUrl: https://1xiikw9lsi.execute-api.us-east-1.amazonaws.com/api/dev
+  prod:
+    apiUrl: https://REPLACE_WITH_PROD_URL/api/prod
+
 provider:
   name: aws
   region: us-east-1
@@ -43,7 +49,7 @@ resources:
                 - GET
                 - HEAD
               AllowedOrigins:
-                - "https://1xiikw9lsi.execute-api.us-east-1.amazonaws.com"
+                - "https://ui-bay.vercel.app"
               MaxAge: 3000
 
     UIBucketPolicy:

@@ -10,7 +10,8 @@
     "test": "vitest",
     "coverage": "vitest run --coverage",
     "deploy:dev": "serverless deploy --stage dev",
-    "deploy:prod": "serverless deploy --stage prod"
+    "deploy:prod": "serverless deploy --stage prod",
+    "deploy:vercel": "vercel --prod"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.3.0",

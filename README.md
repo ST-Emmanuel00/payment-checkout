@@ -125,7 +125,7 @@ API/src/
 | Service | URL |
 |---------|-----|
 | API (backend) | https://1xiikw9lsi.execute-api.us-east-1.amazonaws.com/api/dev |
-| UI (frontend) | _pending_ |
+| UI (frontend) | https://payment-checkout-ui-dev-us-east-1.s3-website-us-east-1.amazonaws.com/ |
 
 ---
 

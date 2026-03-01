@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
-import type { CheckoutState, DeliveryData } from '../../types';
+import type { CheckoutState, DeliveryData, DeliveryResult } from '../../types';
 
 export const initialCheckoutState: CheckoutState = {
   step: 1,
@@ -9,6 +9,7 @@ export const initialCheckoutState: CheckoutState = {
   transactionResult: null,
   cardMeta: null,
   deliveryData: null,
+  deliveryResult: null,
 };
 
 const checkoutSlice = createSlice({
@@ -42,6 +43,9 @@ const checkoutSlice = createSlice({
     setDeliveryData(state, action: PayloadAction<DeliveryData>) {
       state.deliveryData = action.payload;
     },
+    setDeliveryResult(state, action: PayloadAction<DeliveryResult | null>) {
+      state.deliveryResult = action.payload;
+    },
     resetCheckout() {
       return initialCheckoutState;
     },
@@ -56,6 +60,7 @@ export const {
   setTransactionResult,
   setCardMeta,
   setDeliveryData,
+  setDeliveryResult,
   resetCheckout,
 } = checkoutSlice.actions;
 

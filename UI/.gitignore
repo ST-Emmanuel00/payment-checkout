@@ -9,9 +9,13 @@ dist/
 .env.local
 .env.*.local
 
-# Serverless Framework
-.serverless/
-
 # IDE & tools
 .agents/
-.interface-design/
+.vercel
+
+# Testing
+.nyc_output/
+coverage/
+
+# Serverless
+.serverless/

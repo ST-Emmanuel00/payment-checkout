@@ -4,6 +4,7 @@ import type { AppDispatch, RootState } from '../../store';
 import { setStep } from '../../store/slices/checkoutSlice';
 import { confirmPayment } from '../../store/thunks/checkout.thunks';
 import { useCheckout } from '../../hooks/useCheckout';
+import type { CardFormData } from '../../types';
 import {
   formatCOP,
   BASE_FEE,
@@ -42,7 +43,11 @@ function LineItem({
   );
 }
 
-export default function Step3Summary() {
+interface Props {
+  cardData: CardFormData | null;
+}
+
+export default function Step3Summary({ cardData }: Props) {
   const dispatch = useDispatch<AppDispatch>();
   const { product, checkout, ui } = useCheckout();
   const cardMeta = useSelector((s: RootState) => s.checkout.cardMeta);
@@ -121,8 +126,8 @@ export default function Step3Summary() {
             </p>
           )}
           <button
-            onClick={() => dispatch(confirmPayment())}
-            disabled={ui.loading}
+            onClick={() => cardData && dispatch(confirmPayment({ card: cardData }))}
+            disabled={ui.loading || !cardData}
             className={clsx(
               'w-full py-3.5 rounded-xl text-sm font-semibold transition-all duration-150',
               'flex items-center justify-center gap-2',
