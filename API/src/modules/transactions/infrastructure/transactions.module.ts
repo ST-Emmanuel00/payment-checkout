@@ -8,7 +8,7 @@ import { GetTransactionUseCase } from '../application/use-cases/get-transaction.
 import { PayTransactionUseCase } from '../application/use-cases/pay-transaction.use-case';
 import { TransactionsService } from '../application/transactions.service';
 import { TransactionsController } from './controllers/transactions.controller';
-import { WompiService } from '../application/wompi.service';
+import { WompiService } from './services/wompi.service';
 import { HttpClient } from '../../../shared/libs/http.client';
 import { ProductsModule } from '../../products/infrastructure/products.module';
 import { DeliveriesModule } from '../../deliveries/infrastructure/deliveries.module';

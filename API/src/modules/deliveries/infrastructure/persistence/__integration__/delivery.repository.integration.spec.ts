@@ -110,5 +110,24 @@ describe('DeliveryRepository (integración)', () => {
       expect(result!.transactionId).toBe(transactionId);
       expect(result!.city).toBe('Medellín');
     });
+
+    it('incluye la transacción en el resultado de findByTransactionId', async () => {
+      await repo.create({
+        transactionId,
+        customerId,
+        productId,
+        address: 'Av. El Dorado 92-29',
+        city: 'Bogotá',
+      });
+
+      const result = await repo.findByTransactionId(transactionId);
+
+      expect(result!.transaction).toBeDefined();
+      expect(result!.transaction!.id).toBe(transactionId);
+      expect(result!.transaction!.status).toBe('APPROVED');
+      expect(result!.transaction!.reference).toMatch(/^TXN-/);
+      expect(result!.transaction!.totalInCents).toBe(151100000);
+      expect(result!.transaction!.currency).toBe('COP');
+    });
   });
 });

@@ -5,13 +5,11 @@ import type { TransactionRepositoryPort } from '../../domain/transaction.reposit
 import { TransactionErrors } from '../../domain/transaction.errors';
 import { PayTransactionDto } from '../dto/pay-transaction.dto';
 import { Result, fail, ok } from '../../../../shared/result/result.type';
-import { WompiService } from '../wompi.service';
+import { WompiService } from '../../infrastructure/services/wompi.service';
 import { PRODUCT_REPOSITORY } from '../../../products/domain/product.repository.port';
 import type { ProductRepositoryPort } from '../../../products/domain/product.repository.port';
 import { DELIVERY_REPOSITORY } from '../../../deliveries/domain/delivery.repository.port';
 import type { DeliveryRepositoryPort } from '../../../deliveries/domain/delivery.repository.port';
-import { CUSTOMER_REPOSITORY } from '../../../customers/domain/customer.repository.port';
-import type { CustomerRepositoryPort } from '../../../customers/domain/customer.repository.port';
 
 @Injectable()
 export class PayTransactionUseCase {
@@ -22,8 +20,6 @@ export class PayTransactionUseCase {
     private readonly productRepo: ProductRepositoryPort,
     @Inject(DELIVERY_REPOSITORY)
     private readonly deliveryRepo: DeliveryRepositoryPort,
-    @Inject(CUSTOMER_REPOSITORY)
-    private readonly customerRepo: CustomerRepositoryPort,
     private readonly wompiService: WompiService,
   ) { }
 
@@ -46,6 +42,7 @@ export class PayTransactionUseCase {
     if (!payResult.success) return fail(payResult.error);
 
     const { wompiId, status } = payResult.data;
+    
     const updated = await this.transactionRepo.update(transactionId, { wompiId, status });
 
     if (status === 'APPROVED') {

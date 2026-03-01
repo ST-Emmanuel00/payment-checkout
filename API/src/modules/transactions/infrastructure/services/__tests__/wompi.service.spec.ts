@@ -1,8 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigService } from '@nestjs/config';
 import { WompiService } from '../wompi.service';
-import { HttpClient } from '../../../../shared/libs/http.client';
-import { AppError } from '../../../../shared/errors/app.error';
+import { HttpClient } from '../../../../../shared/libs/http.client';
+import { AppError } from '../../../../../shared/errors/app.error';
 
 const mockConfig = {
   get: jest.fn((key: string, fallback?: string) => {

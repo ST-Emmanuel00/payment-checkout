@@ -1,8 +1,8 @@
 import { Test, TestingModule } from '@nestjs/testing';
 import { ConfigModule } from '@nestjs/config';
 import { WompiService } from '../wompi.service';
-import { HttpClient } from '../../../../shared/libs/http.client';
-import { TransactionStatus } from '../../domain/transaction.entity';
+import { HttpClient } from '../../../../../shared/libs/http.client';
+import { TransactionStatus } from '../../../domain/transaction.entity';
 
 /**
  * Pruebas de integración contra el sandbox real de Wompi.

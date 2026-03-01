@@ -6,7 +6,7 @@ import { TransactionRepository } from '../../infrastructure/persistence/transact
 import { ProductRepository } from '../../../products/infrastructure/persistence/product.repository';
 import { CustomerRepository } from '../../../customers/infrastructure/persistence/customer.repository';
 import { DeliveryRepository } from '../../../deliveries/infrastructure/persistence/delivery.repository';
-import { WompiService } from '../wompi.service';
+import { WompiService } from '../../infrastructure/services/wompi.service';
 import { ProductModel } from '../../../products/infrastructure/persistence/product.model';
 import { CustomerModel } from '../../../customers/infrastructure/persistence/customer.model';
 import { TransactionModel } from '../../infrastructure/persistence/transaction.model';

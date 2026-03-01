@@ -1,10 +1,10 @@
 import * as crypto from 'crypto';
 import { Injectable, Logger } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
-import { TransactionStatus } from '../domain/transaction.entity';
-import { TransactionErrors } from '../domain/transaction.errors';
-import { Result, fail, ok } from '../../../shared/result/result.type';
-import { HttpClient } from '../../../shared/libs/http.client';
+import { TransactionStatus } from '../../domain/transaction.entity';
+import { TransactionErrors } from '../../domain/transaction.errors';
+import { Result, fail, ok } from '../../../../shared/result/result.type';
+import { HttpClient } from '../../../../shared/libs/http.client';
 
 export interface WompiPaymentInput {
   number: string;

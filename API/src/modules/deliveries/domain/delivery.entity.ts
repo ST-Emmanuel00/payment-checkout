@@ -16,6 +16,18 @@ export interface DeliveryProduct {
   stock: number;
 }
 
+export interface DeliveryTransaction {
+  id: string;
+  reference: string;
+  status: string;
+  amountInCents: number;
+  baseFeeCents: number;
+  deliveryFeeCents: number;
+  totalInCents: number;
+  currency: string;
+  wompiId: string | null;
+}
+
 export interface Delivery {
   id: string;
   transactionId: string;
@@ -28,4 +40,5 @@ export interface Delivery {
   updatedAt: Date;
   customer?: DeliveryCustomer;
   product?: DeliveryProduct;
+  transaction?: DeliveryTransaction;
 }

@@ -33,7 +33,7 @@ import { TRANSACTION_REPOSITORY } from '../src/modules/transactions/domain/trans
 import { DELIVERY_REPOSITORY } from '../src/modules/deliveries/domain/delivery.repository.port';
 
 // WompiService
-import { WompiService } from '../src/modules/transactions/application/wompi.service';
+import { WompiService } from '../src/modules/transactions/infrastructure/services/wompi.service';
 
 // Shared
 import { HttpExceptionFilter } from '../src/shared/filters/http-exception.filter';

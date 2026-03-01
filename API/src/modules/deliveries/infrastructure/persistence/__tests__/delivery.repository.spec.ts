@@ -3,6 +3,18 @@ import { getModelToken } from '@nestjs/sequelize';
 import { DeliveryRepository } from '../delivery.repository';
 import { DeliveryModel } from '../delivery.model';
 
+const mockTransaction = {
+  id: 'txn-1',
+  reference: 'TXN-123',
+  status: 'APPROVED',
+  amountInCents: 150000000,
+  baseFeeCents: 300000,
+  deliveryFeeCents: 800000,
+  totalInCents: 151100000,
+  currency: 'COP',
+  wompiId: 'wompi-abc',
+};
+
 const mockModelInstance = {
   id: 'del-1',
   transactionId: 'txn-1',
@@ -13,6 +25,13 @@ const mockModelInstance = {
   status: 'PENDING',
   createdAt: new Date(),
   updatedAt: new Date(),
+};
+
+const mockModelInstanceWithRelations = {
+  ...mockModelInstance,
+  customer: { id: 'cust-1', email: 'a@b.com', fullName: 'Test User', phone: null },
+  product: { id: 'prod-1', name: 'Laptop', description: 'Gaming', price: 150000000, imageUrl: null, stock: 4 },
+  transaction: mockTransaction,
 };
 
 const mockModel = {
@@ -85,6 +104,39 @@ describe('DeliveryRepository', () => {
       expect(mockModel.findOne).toHaveBeenCalledWith(
         expect.objectContaining({ where: { transactionId: 'txn-1' } }),
       );
+    });
+
+    it('should include TransactionModel in query', async () => {
+      mockModel.findOne.mockResolvedValue(null);
+      await repository.findByTransactionId('txn-1');
+      expect(mockModel.findOne).toHaveBeenCalledWith(
+        expect.objectContaining({
+          include: expect.arrayContaining([
+            expect.objectContaining({ as: 'transaction' }),
+          ]),
+        }),
+      );
+    });
+
+    it('should map transaction when present', async () => {
+      mockModel.findOne.mockResolvedValue(mockModelInstanceWithRelations);
+      const result = await repository.findByTransactionId('txn-1');
+      expect(result?.transaction).toBeDefined();
+      expect(result?.transaction?.id).toBe('txn-1');
+      expect(result?.transaction?.reference).toBe('TXN-123');
+      expect(result?.transaction?.status).toBe('APPROVED');
+      expect(result?.transaction?.amountInCents).toBe(150000000);
+      expect(result?.transaction?.baseFeeCents).toBe(300000);
+      expect(result?.transaction?.deliveryFeeCents).toBe(800000);
+      expect(result?.transaction?.totalInCents).toBe(151100000);
+      expect(result?.transaction?.currency).toBe('COP');
+      expect(result?.transaction?.wompiId).toBe('wompi-abc');
+    });
+
+    it('should not include transaction field when relation is absent', async () => {
+      mockModel.findOne.mockResolvedValue(mockModelInstance);
+      const result = await repository.findByTransactionId('txn-1');
+      expect(result?.transaction).toBeUndefined();
     });
   });
 });

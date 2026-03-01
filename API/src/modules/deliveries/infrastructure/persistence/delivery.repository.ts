@@ -5,6 +5,7 @@ import { CreateDeliveryData, DeliveryRepositoryPort } from '../../domain/deliver
 import { DeliveryModel } from './delivery.model';
 import { CustomerModel } from '../../../customers/infrastructure/persistence/customer.model';
 import { ProductModel } from '../../../products/infrastructure/persistence/product.model';
+import { TransactionModel } from '../../../transactions/infrastructure/persistence/transaction.model';
 
 @Injectable()
 export class DeliveryRepository implements DeliveryRepositoryPort {
@@ -31,6 +32,7 @@ export class DeliveryRepository implements DeliveryRepositoryPort {
       include: [
         { model: CustomerModel, as: 'customer' },
         { model: ProductModel, as: 'product' },
+        { model: TransactionModel, as: 'transaction' },
       ],
     });
     return model ? this.toDomain(model) : null;
@@ -63,6 +65,19 @@ export class DeliveryRepository implements DeliveryRepositoryPort {
           price: model.product.price,
           imageUrl: model.product.imageUrl,
           stock: model.product.stock,
+        },
+      }),
+      ...(model.transaction && {
+        transaction: {
+          id: model.transaction.id,
+          reference: model.transaction.reference,
+          status: model.transaction.status,
+          amountInCents: model.transaction.amountInCents,
+          baseFeeCents: model.transaction.baseFeeCents,
+          deliveryFeeCents: model.transaction.deliveryFeeCents,
+          totalInCents: model.transaction.totalInCents,
+          currency: model.transaction.currency,
+          wompiId: model.transaction.wompiId,
         },
       }),
     };
