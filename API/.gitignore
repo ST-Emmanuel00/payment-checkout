@@ -35,6 +35,7 @@ Thumbs.db
 *.sw?
 
 # Testing
+coverage/
 .nyc_output/
 
 # TypeScript
