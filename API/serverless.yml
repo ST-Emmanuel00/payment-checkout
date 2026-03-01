@@ -7,6 +7,18 @@ provider:
   stage: ${opt:stage, 'dev'}
   timeout: 29
   memorySize: 512
+  httpApi:
+    cors:
+      allowedOrigins:
+        - ${env:CORS_ORIGIN}
+      allowedHeaders:
+        - Content-Type
+        - Authorization
+      allowedMethods:
+        - GET
+        - POST
+        - OPTIONS
+      maxAge: 3600
   environment:
     NODE_ENV: ${self:provider.stage}
     DB_HOST: ${env:DB_HOST}
