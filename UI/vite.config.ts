@@ -5,7 +5,12 @@ export default defineConfig({
   plugins: [react()],
   test: {
     globals: true,
-    environment: 'jsdom',
+    environment: 'node',
+    environmentMatchGlobs: [
+      // component tests and localStorage (browser API) need jsdom
+      ['src/**/*.test.tsx', 'jsdom'],
+      ['src/utils/localStorage.test.ts', 'jsdom'],
+    ],
     setupFiles: './src/test/setup.ts',
     coverage: {
       provider: 'v8',
